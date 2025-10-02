@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-test-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # útil si luego usas "nx affected"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Tool versions
+        run: |
+          node -v
+          pnpm -v
+          pnpm exec nx --version
+
+      # LINT (solo si hay proyectos con target "lint")
+      - name: Lint (Nx) if any project has lint
+        run: |
+          set -e
+          COUNT=$(pnpm exec nx show projects --with-target lint --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{let a=JSON.parse(s);console.log(a.length)}catch(e){console.log(0)}})')
+          if [ "$COUNT" -gt 0 ]; then
+            pnpm lint
+          else
+            echo "No lint targets found. Skipping."
+          fi
+
+      # TEST (solo si hay proyectos con target "test")
+      - name: Test (Nx) if any project has test
+        run: |
+          set -e
+          COUNT=$(pnpm exec nx show projects --with-target test --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{let a=JSON.parse(s);console.log(a.length)}catch(e){console.log(0)}})')
+          if [ "$COUNT" -gt 0 ]; then
+            pnpm test --if-present
+          else
+            echo "No test targets found. Skipping."
+          fi
+
+      # BUILD (solo si hay proyectos con target "build")
+      - name: Build (Nx) if any project has build
+        run: |
+          set -e
+          COUNT=$(pnpm exec nx show projects --with-target build --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{let a=JSON.parse(s);console.log(a.length)}catch(e){console.log(0)}})')
+          if [ "$COUNT" -gt 0 ]; then
+            pnpm build
+          else
+            echo "No build targets found. Skipping."
+          fi
