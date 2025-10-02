@@ -1,0 +1,17 @@
+{
+  "root": true,
+  "ignorePatterns": ["dist", "node_modules"],
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.vue"],
+      "extends": [
+        "plugin:@nx/typescript",
+        "plugin:@nx/javascript",
+        "eslint:recommended",
+        "plugin:prettier/recommended"
+      ],
+      "parserOptions": { "project": ["tsconfig.base.json"] },
+      "rules": {}
+    }
+  ]
+}

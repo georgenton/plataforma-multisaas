@@ -1,0 +1,6 @@
+{
+  "name": "nx-installation",
+  "devDependencies": {
+    "nx": "21.6.3"
+  }
+}

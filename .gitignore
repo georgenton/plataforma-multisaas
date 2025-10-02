@@ -1,0 +1,10 @@
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+build/
+.vscode/
+.idea/
+.DS_Store
+.env
+*.log

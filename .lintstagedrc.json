@@ -1,0 +1,4 @@
+{
+  "$schema": "https://json.schemastore.org/lintstagedrc",
+  "**/*.{ts,tsx,js,vue,json,md,yml,yaml}": ["prettier --write"]
+}

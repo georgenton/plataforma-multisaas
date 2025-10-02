@@ -1,0 +1,40 @@
+{
+  "version": "6.0",
+  "nxVersion": "21.6.3",
+  "pathMappings": {},
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": ".gitignore",
+        "hash": "16381815801583768323"
+      },
+      {
+        "file": "nx",
+        "hash": "17165975525224888679"
+      },
+      {
+        "file": "nx.json",
+        "hash": "1067012152524014444"
+      },
+      {
+        "file": ".nx/nxw.js",
+        "hash": "11301648124127104610"
+      },
+      {
+        "file": "nx.bat",
+        "hash": "16119536321561623970"
+      },
+      {
+        "file": "package.json",
+        "hash": "9420220371118413452"
+      },
+      {
+        "file": "pnpm-lock.yaml",
+        "hash": "10133449335346653772"
+      }
+    ],
+    "projectFileMap": {}
+  },
+  "externalNodesHash": "5366925702232469625"
+}
